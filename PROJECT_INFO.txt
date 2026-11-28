@@ -1,0 +1,319 @@
+================================================================================
+ALORA — PARFUMS | FULL PROJECT DOCUMENTATION & SYSTEM INFORMATION
+================================================================================
+Project: ALORA Parfums (Haute Parfumerie 3D Showcase & E-Commerce)
+Version: 0.1.0
+Author/Brand: ALORA — Grasse, France
+Stack: React 18, TypeScript, Vite, Three.js, React Three Fiber, Drei, GSAP, Lenis, Zustand
+Document Created: 2026-11-16
+File Location: e:\Explore\ecorce-v2\ecorce\PROJECT_INFO.txt
+================================================================================
+
+1. PROJECT OVERVIEW
+--------------------------------------------------------------------------------
+ALORA is an ultra-luxury digital perfume atelier and interactive 3D showcase.
+It features seven distinct extraits de parfum, distilled from bark, resin, 
+and skin. The site combines cutting-edge WebGL 3D rendering with haute couture
+editorial typography, smooth momentum inertia scrolling, and real-time interactive 
+cart and checkout flows.
+
+Key Brand Highlights:
+- Name: ALORA Parfums
+- Collection: Collection N°1 · Haute Parfumerie
+- Concentration: Extrait de Parfum (28% concentration)
+- Origin: Grasse, France
+- Currency: Indian Rupee (₹ - INR)
+
+
+2. CORE TECH STACK
+--------------------------------------------------------------------------------
+- Framework & Language:
+  * React 18 (TypeScript)
+  * Vite 5.4.21 (Fast HMR & Rollup production build)
+
+- 3D Graphics & WebGL:
+  * Three.js (r160+)
+  * @react-three/fiber (R3F declarative 3D canvas pipeline)
+  * @react-three/drei (useGLTF, Center, ContactShadows, Environment)
+  * ACESFilmicToneMapping with toneMappingExposure 1.15
+  * Studio HDR environment lighting with customized key, fill, and rim lights
+
+- Motion & Animation:
+  * GSAP 3.12 (GreenSock Animation Platform)
+  * GSAP ScrollTrigger (Scroll scrubbing, word reveals, 360 flacon rotations)
+  * Lenis (Smooth momentum inertia scrolling synchronized to GSAP ticker)
+
+- State Management & Architecture:
+  * Zustand (Centralized global store for mode, selection, carousel target, cart)
+  * Hash-based declarative micro-router (`#/`, `#/p/:id`, `#/shop`, `#/contact`, `#/checkout`)
+
+
+3. THE 7 3D PERFUME MODELS CONFIGURATION
+--------------------------------------------------------------------------------
+All 7 bottles are loaded from their dedicated subfolders in public/Perfume/.
+Each model has undergone bounding box auto-normalization (Box3) so that all 
+bottles scale to an elegant, uniform visual height (~1.85 units in the main showcase 
+and ~1.55 units in mini 3D cards), sitting centered on the Y-axis.
+
+[01] VETIVER SAND (N° 01)
+  - ID: 'vetiver-sand'
+  - Family: 'Woody — Earthy'
+  - Base Price: ₹17,000 (30ml: ₹17,000 | 50ml: ₹25,500 | 100ml: ₹39,100)
+  - Mood Color: #5b282c (Deep Burgundy)
+  - Model Path: '/Perfume/612aecfbb35f41f9ba7ccd65a04bd992/perfume.glb'
+  - Liquid Color: #e76f51 (Warm Terracotta)
+  - Cap Color: #f4f1de (Ivory Enamel)
+  - Notes:
+    * Top: Grapefruit, Bergamot, Pink Pepper
+    * Heart: Haitian Vetiver, Cedarwood, Warm Sand
+    * Base: Smoked Resin, Ambergris, Cashmeran
+  - Blurb: Vetiver roots dried on a Provençal sun terrace, dusted with mineral warmth.
+
+[02] MILK FLOWER (N° 02)
+  - ID: 'milk-flower'
+  - Family: 'Floral — Musky'
+  - Base Price: ₹17,500 (30ml: ₹17,500 | 50ml: ₹26,300 | 100ml: ₹40,300)
+  - Mood Color: #8a5a44 (Warm Biscuit)
+  - Model Path: '/Perfume/perfume/perfume.glb'
+  - Liquid Color: #f5ebe0 (Opal Cream)
+  - Cap Color: #2b1810 (Ebony Gloss)
+  - Notes:
+    * Top: Steamed Rice, White Magnolia, Freesia
+    * Heart: Almond Milk, Ylang Ylang, Silk Tree
+    * Base: White Musk, Tonka Bean, Sandalwood
+  - Blurb: Lactonic gardenia dipped in warm sweet rice milk and crushed petals.
+
+[03] SMOKED OUD (N° 03)
+  - ID: 'smoked-oud'
+  - Family: 'Woody — Smoky'
+  - Base Price: ₹19,500 (30ml: ₹19,500 | 50ml: ₹29,300 | 100ml: ₹44,900)
+  - Mood Color: #2b1718 (Smoked Espresso)
+  - Model Path: '/Perfume/perfume bottle/perfume.glb'
+  - Liquid Color: #3d1c06 (Dark Molasses Amber)
+  - Cap Color: #1a0f0a (Onyx Black)
+  - Notes:
+    * Top: Incense Smoke, Black Cardamom, Saffron
+    * Heart: Cambodian Agarwood, Leather, Birch Tar
+    * Base: Labdanum, Smoked Vetiver, Castoreum
+  - Blurb: Birch tar smoke curls through decades-aged Cambodian agarwood chips.
+
+[04] POWDERED IRIS (N° 04)
+  - ID: 'powdered-iris'
+  - Family: 'Powdery — Floral'
+  - Base Price: ₹18,000 (30ml: ₹18,000 | 50ml: ₹27,000 | 100ml: ₹41,400)
+  - Mood Color: #6b4d57 (Vintage Mauve)
+  - Model Path: '/Perfume/perfume-bottle (1)/untitled.glb'
+  - Liquid Color: #d4a373 (Liquid Honey Amber)
+  - Cap Color: #e9ecef (Frosted Crystal Sphere)
+  - Notes:
+    * Top: Calabrian Bergamot, Violet Leaves, Angelica
+    * Heart: Florentine Orris Root, Pale Violet, Heliotrope
+    * Base: White Suede, Cashmeran, White Musk
+  - Blurb: Florentine orris butter ground to fine powder on soft antique leather.
+
+[05] BLACK TEA (N° 05)
+  - ID: 'black-tea'
+  - Family: 'Tea — Smoky'
+  - Base Price: ₹17,000 (30ml: ₹17,000 | 50ml: ₹25,500 | 100ml: ₹39,100)
+  - Mood Color: #44282f (Burgundy Smoke)
+  - Model Path: '/Perfume/perfume-bottle-triangle/Perfume_Triangle.glb'
+  - Liquid Color: #b08968 (Spiced Caramel)
+  - Cap Color: #c99a5e (Antique Brushed Gold)
+  - Notes:
+    * Top: Lapsang Souchong, Italian Bergamot, Bitter Orange
+    * Heart: Steamed Ceylon Tea, Wild Mountain Honey, Fig Leaf
+    * Base: Tobacco Leaf, Smoked Vetiver, Cypress
+  - Blurb: A porcelain cup of steeped smoky Lapsang tea on a rain-dampened sill.
+
+[06] LOVE POTION (N° 06)
+  - ID: 'love-potion'
+  - Family: 'Amber — Gourmand'
+  - Base Price: ₹21,000 (30ml: ₹21,000 | 50ml: ₹31,500 | 100ml: ₹48,300)
+  - Mood Color: #632626 (Oxblood Crimson)
+  - Model Path: '/Perfume/sketchfab/sketchfab.glb'
+  - Liquid Color: #e07a5f (Amber Nectar)
+  - Cap Color: #e6b800 (Polished Gold Atomizer & Chain)
+  - Notes:
+    * Top: Wild Raspberry, Bitter Almond, Blood Orange
+    * Heart: Damask Rose, Plum Liqueur, Dark Amber
+    * Base: Bourbon Vanilla, Benzoin Siam, Spiced Honey
+  - Blurb: Intoxicating night-blooming florals steeped in spiced dark nectar.
+  - Special Shader: Arnold node override converting raw Maya Arnold materials 
+    into transmission physical glass (IOR 1.52), amber fluid core, and gold hardware.
+
+[07] VALENTINO ROMA (N° 07)
+  - ID: 'valentino-roma'
+  - Family: 'Haute Couture — Floral Woody'
+  - Base Price: ₹23,500 (30ml: ₹23,500 | 50ml: ₹35,300 | 100ml: ₹54,100)
+  - Mood Color: #3b191c (Studded Roman Oxblood)
+  - Model Path: '/Perfume/valentino perfume/valentino.glb'
+  - Liquid Color: #7f1d1d (Ruby Glass Core)
+  - Cap Color: #18181b (Rockstud Obsidian Black)
+  - Notes:
+    * Top: Italian Primofiore Lemon, Blackcurrant, Pink Pepper
+    * Heart: Sambac Jasmine, Rose Absolute, Cashmeran
+    * Base: Bourbon Vanilla Infusion, Guaiacwood, Cedar
+  - Blurb: Iconic studded crystal flacon inspired by Roman palace architecture.
+
+
+4. DETAILED DIRECTORY & CODE STRUCTURE
+--------------------------------------------------------------------------------
+ecorce/
+├── index.html                    # Entry HTML (ALORA Parfums, Google Fonts, meta)
+├── package.json                  # Package configuration (name: "alora", scripts)
+├── tsconfig.json                 # Strict TypeScript configuration
+├── vite.config.ts                # Vite build setup
+│
+├── public/                       # Static public assets
+│   ├── Perfume/                  # 3D GLTF/GLB models & companion texture assets
+│   │   ├── 612aecfbb35f41f9ba7ccd65a04bd992/ (perfume.glb)
+│   │   ├── perfume/                          (perfume.glb + textures/)
+│   │   ├── perfume bottle/                   (perfume.glb + textures/)
+│   │   ├── perfume-bottle (1)/               (untitled.glb + textures/)
+│   │   ├── perfume-bottle-triangle/          (Perfume_Triangle.glb + textures/)
+│   │   ├── sketchfab/                        (sketchfab.glb)
+│   │   └── valentino perfume/                (valentino.glb + textures/)
+│   └── photos/                   # High-res campaign & polaroid imagery
+│
+└── src/                          # TypeScript source code
+    ├── main.tsx                  # Application bootstrap
+    ├── App.tsx                   # Main layout, Lenis ticker clock, spray intro
+    ├── Header.tsx                # Fixed header with ALORA logo, links & cart button
+    ├── Scene.tsx                 # Master 3D WebGL Scene, lights, materials & animations
+    ├── Bottle3DView.tsx          # Standalone mini 3D R3F Canvas for cart & shop
+    ├── Home.tsx                  # Landing 3D flacon carousel & star seal
+    ├── Product.tsx               # Product editorial showcase (Hero, Story, Tunnel, Comp)
+    ├── CartDrawer.tsx            # Slide-over cart drawer with real-time 3D models
+    ├── Pages.tsx                 # Shop catalog, Contact page, Checkout page
+    ├── BuyBar.tsx                # Floating glassmorphic buy pill (sizes, qty, add to cart)
+    ├── HireModal.tsx             # Interactive contact/hire dialog modal
+    ├── perfumes.ts               # Master 3D models configuration & preloading
+    ├── data.ts                   # Copywriting, notes, prices, sizes, and campaign data
+    ├── store.ts                  # Zustand state store (mode, sel, bottleVisible, cart)
+    ├── cart.ts                   # Shopping cart logic (lines, subtotal, shipping)
+    ├── checkout.ts               # Checkout order creation, validation, storage
+    ├── nav.ts                    # Hash routing engine
+    └── styles.css                # Luxury bespoke CSS styles and tokens
+
+
+5. USER INTERFACE & PAGE EXPERIENCES
+--------------------------------------------------------------------------------
+A. INTRO SPRAY SCREEN (App.tsx):
+   - Visitors are greeted with "ALORA Parfums — Press and hold to spray".
+   - Holding down triggers a radial mist expansion and fills a gold progress bar.
+   - Releasing completes the spray soundless cue and reveals the atelier.
+   - Deep links directly to product (`#/p/1`) or shop (`#/shop`) bypass the intro.
+
+B. HOME FLACON CAROUSEL (Home.tsx):
+   - 7 3D perfume bottles float on a curved diagonal carousel in front of a giant
+     revolving star seal stamped with: "WE WAIT · WE REMEMBER · WE DISTILL · WE MACERATE".
+   - Seamless dragging, mouse wheel, left/right arrow keys, or arrow buttons navigate
+     smoothly between bottles with smooth damping.
+   - Clicking the active bottle smoothly glides the camera into the product page.
+
+C. PRODUCT DETAIL SHOWCASE (Product.tsx):
+   - Section 1: Hero Section
+     * Bold typographic burst of the perfume name.
+     * Fragrance pills (01 through 07) to switch between extraits in real-time.
+     * 3D flacon stands on an illuminated pedestal (plinth) with contact shadow.
+     * Full 360° interactive drag rotation allows inspecting glass facets.
+   - Section 2: Story Section (#story)
+     * Word-by-word 3D kinetic reveal on scroll.
+     * The 3D bottle revolves 360 degrees to showcase facets as user scrolls down.
+   - Section 3: Scent Tunnel (.tunnel)
+     * Notes fly through 3D Z-space around the bottle as you scroll deeper.
+   - Section 4: Olfactory Composition (.comp)
+     * Revolving circular typographic ring displaying Top, Heart, and Base notes.
+     * Detailed editorial breakdown of scent notes and evaporation timelines.
+   - Scroll-Driven Exit:
+     * Once scrolling past .comp, the 3D bottle smoothly transitions away, leaving
+       the campaign and footer clean and free of obstruction.
+   - Section 5: Campaign Imagery (.worn)
+     * Horizontal carousel of artistic film photography shot in Grasse.
+     * Filterable tags: All, Atelier, Campaign, Night, Skin.
+   - Section 6: Footer CTA (.cta)
+     * Interactive sample request orb (`hello@alora.example`).
+     * Giant watermark background typography: `ALORA`.
+     * Direct links to shop catalog and back to home.
+
+D. FLOATING GLASSMORPHIC BUY BAR (BuyBar.tsx):
+   - Pinned at the bottom of product pages.
+   - Allows selecting bottle size: 30 ml (1x), 50 ml (1.5x), 100 ml (2.3x).
+   - Quantity selector (- / +).
+   - "Add to cart" button updates total dynamically and slides open the cart drawer.
+
+E. 3D CART DRAWER (CartDrawer.tsx):
+   - Slide-over drawer with darkened backdrop scrim.
+   - Each added fragrance displays its REAL 3D MODEL rotating continuously inside
+     a miniature WebGL canvas (`Bottle3DView`), colored by the fragrance mood.
+   - Size, quantity controls, dynamic price computation, and free shipping tracker
+     (free shipping above ₹25,000).
+   - 1-click checkout button.
+
+F. THE SHOP CATALOG (Pages.tsx):
+   - Grid layout of all 7 extraits with family filter chips (All, Woody, Floral, 
+     Powdery, Tea, Amber, Haute).
+   - Sort by Featured, Price: Low to High, Price: High to Low.
+   - Every product card showcases the real 3D bottle model.
+
+
+6. SUMMARY OF KEY REFINEMENTS & FIXES
+--------------------------------------------------------------------------------
+1. Scale Normalization:
+   - Reduced model target height from 2.85 to 1.85 units across Home and Product views.
+   - Bottles stand in proportionate balance with the plinth and typography.
+
+2. Model 6 ("Love Potion") Material Restored:
+   - Fixed raw Maya Arnold shaders (`aiStandardSurface*SG`) that previously caused 
+     the model to render pitch-black.
+   - Implemented high-transmission glass (IOR 1.52), amber fluid core, and 
+     reflective metallic gold atomizer cap/chain.
+
+3. Heavy Asset Optimization:
+   - Model 1's 4K texture was compressed to 2K, reducing file size from 11.75 MB 
+     down to 3.45 MB for fast network streaming.
+
+4. 3D Bottle Scroll-Driven Visibility:
+   - Added `bottleVisible` in Zustand store.
+   - Triggered on scroll past `.comp` so the fixed WebGL canvas smoothly hides 
+     before reaching carousels and footer, preventing bottle-card overlap.
+
+5. Product Card Carousel Cleaned Up:
+   - Removed the duplicate "Selected Extrait" card and subsequent redundant cards 
+     from the product page as requested.
+
+6. Replaced Flat Bottle Images with 3D Models in Cart & Shop:
+   - Created `Bottle3DView.tsx` component.
+   - Replaced all legacy `/bottles/*.png` images in `CartDrawer.tsx` and `Pages.tsx` 
+     with real, interactive 3D WebGL models.
+   - Completely deleted old PNG assets from `public/bottles/`.
+
+7. Site Name Updated to ALORA:
+   - Replaced all occurrences of "ÉCORCE" with "ALORA" across titles, logos, 
+     navigation, metadata, intro screen, footers, loaders, and email handles.
+
+8. Minimal Home Navigation:
+   - Removed the redundant "Explore Extrait" text button from the home navigation, 
+     restoring clean circular arrows `( ← )` and `( → )`.
+
+
+7. RUNNING & BUILDING LOCALLY
+--------------------------------------------------------------------------------
+Prerequisites: Node.js 18+ and npm installed.
+
+Commands:
+  cd ecorce
+  npm install          # Install dependencies
+  npm run dev          # Start local dev server (default: http://localhost:5173/)
+  npm run build        # Typecheck (tsc) and compile production bundle into dist/
+  npm run preview      # Preview production build locally
+
+Build Output:
+  - dist/index.html                     (~0.86 kB)
+  - dist/assets/index-*.css            (~30.45 kB)
+  - dist/assets/index-*.js             (~1,277 kB minified, ~374 kB gzip)
+
+================================================================================
+END OF PROJECT INFORMATION
+================================================================================
+
